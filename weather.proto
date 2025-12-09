@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package weather;
+
+// Le service météo
+service WeatherService {
+  // Obtient la température pour une ville donnée
+  rpc GetTemperature(CityRequest) returns (TemperatureResponse);
+}
+
+// La requête contenant le nom de la ville
+message CityRequest {
+  string city = 1;
+}
+
+// La réponse contenant la température
+message TemperatureResponse {
+  string city = 1;
+  double temperature = 2;
+}

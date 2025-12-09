@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  # Service pour le premier serveur gRPC
+  serveur1:
+    build: .
+    command: python serveur1.py
+    ports:
+      - "50051:50051" # Expose le port sur la machine hôte
+    networks:
+      - weather-net
+
+  # Service pour le deuxième serveur gRPC
+  serveur2:
+    build: .
+    command: python serveur2.py
+    ports:
+      - "50052:50052" # Expose le port sur la machine hôte
+    networks:
+      - weather-net
+
+  # Service pour le client
+  client:
+    build: .
+    command: python client.py
+    networks:
+      - weather-net
+    depends_on: # Le client attend que les serveurs soient prêts
+      - serveur1
+      - serveur2
+
+# Définition du réseau partagé pour que les conteneurs puissent communiquer
+networks:
+  weather-net:
+    driver: bridge
